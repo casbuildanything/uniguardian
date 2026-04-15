@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rm -rf contracts/.git)",
+      "Bash(git add *)"
+    ]
+  }
+}

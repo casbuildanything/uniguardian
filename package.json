@@ -1,0 +1,36 @@
+{
+  "name": "uni-guardian",
+  "version": "0.1.0",
+  "description": "JIT-EIP-7702 AI agent for Uniswap V3 impermanent-loss protection. Built for the OKX Onchain OS Hackathon.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "agent:start": "tsx agent/index.ts",
+    "agent:fund": "tsx agent/index.ts --mode fund",
+    "agent:unwind-now": "tsx agent/index.ts --mode unwind-once",
+    "agent:dry-run": "DRY_RUN=true tsx agent/index.ts --mode unwind-once",
+    "agent:e2e": "tsx agent/index.ts --mode e2e",
+    "x402:mock": "tsx agent/x402-mock/server.ts",
+    "test": "tsx --test agent/tests/*.test.ts",
+    "contracts:test": "cd contracts && forge test -vvv",
+    "contracts:deploy:xlayer": "cd contracts && forge script script/DeployUniGuardianLog.s.sol --rpc-url $XLAYER_RPC_URL --private-key $DEPLOYER_PRIVATE_KEY --broadcast",
+    "contracts:deploy:arbitrum": "cd contracts && forge script script/DeployUnwindDelegate.s.sol --rpc-url $ARBITRUM_RPC_URL --private-key $DEPLOYER_PRIVATE_KEY --broadcast"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.13",
+    "dotenv": "^16.4.7",
+    "execa": "^8.0.1",
+    "hono": "^4.6.14",
+    "pino": "^9.5.0",
+    "pino-pretty": "^13.0.0",
+    "viem": "^2.21.55",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "packageManager": "pnpm@9.15.0"
+}

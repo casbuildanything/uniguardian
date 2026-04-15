@@ -1,0 +1,18 @@
+node_modules/
+.next/
+.env
+.env.local
+.agent-state.json
+logs/*.jsonl
+logs/*.log
+*.tsbuildinfo
+out/
+dist/
+coverage/
+.DS_Store
+
+# Foundry
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+contracts/lib/
